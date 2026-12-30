@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ShieldCheck, Building2, Compass } from 'lucide-react'
 import './StaticPage.css'
+import SeoHead from '../components/layout/SeoHead'
 
 function AboutPage() {
   return (
     <main className="static-page">
+      <SeoHead title="About Ocean Pyramid Properties | Nigerian Real Estate" description="Learn about Ocean Pyramid Properties and our approach to residential, land and commercial property discovery and real estate guidance in Nigeria." path="/about" />
       <section className="static-hero">
         <div className="static-hero-inner">
           <span className="static-eyebrow">About Ocean Pyramid Properties</span>
