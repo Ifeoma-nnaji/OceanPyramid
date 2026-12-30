@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Search, MapPin, BedDouble, Bath, ArrowRight,
@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import './App.css'
 import { useAuth } from './context/AuthContext'
+import { getProperties, getPropertyImageUrl } from './services/propertyService'
 
 import heroImage from './assets/ocean-hero.jpeg'
 import logo from './assets/ocean-pyramid-logo.jpeg'
@@ -40,42 +41,6 @@ const categories = [
   },
 ]
 
-const properties = [
-  {
-    name: 'Contemporary Guzape Residence',
-    location: 'Guzape, Abuja',
-    type: 'Residential Property',
-    price: 'Price on request',
-    beds: '4',
-    baths: '4',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=85',
-    tag: 'For Sale',
-    link: '/buy',
-  },
-  {
-    name: 'Luxury Modern Apartment',
-    location: 'Lagos, Nigeria',
-    type: 'Apartment',
-    price: 'Price on request',
-    beds: '3',
-    baths: '3',
-    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=85',
-    tag: 'For Rent',
-    link: '/rent',
-  },
-  {
-    name: 'Executive Short-Let Residence',
-    location: 'Lagos, Nigeria',
-    type: 'Short Let',
-    price: 'Price on request',
-    beds: '2',
-    baths: '2',
-    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=85',
-    tag: 'Short Let',
-    link: '/short-let',
-  },
-]
-
 const navigation = [
   { label: 'Sale', path: '/buy' },
   { label: 'Rent', path: '/rent' },
@@ -98,9 +63,51 @@ function getAccountDestination(role) {
   return '/dashboard'
 }
 
+function formatPropertyPrice(price, currency = 'NGN') {
+  const amount = Number(price)
+  if (!Number.isFinite(amount)) return 'Price on request'
+  try {
+    return new Intl.NumberFormat('en-NG', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 0,
+    }).format(amount)
+  } catch {
+    return `${currency} ${amount.toLocaleString('en-NG')}`
+  }
+}
+
 function App() {
   const navigate = useNavigate()
   const { user, isAuthenticated, logout } = useAuth()
+  const [properties, setProperties] = useState([])
+  const [propertiesLoading, setPropertiesLoading] = useState(true)
+  const [propertiesError, setPropertiesError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    async function loadFeaturedProperties() {
+      setPropertiesLoading(true)
+      setPropertiesError('')
+      try {
+        const results = await getProperties()
+        if (active) {
+          const published = Array.isArray(results) ? results : []
+          const ordered = [...published].sort((a, b) => {
+            if (Boolean(a.featured) !== Boolean(b.featured)) return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+            return new Date(b.publishedAt || b.createdAt || 0) - new Date(a.publishedAt || a.createdAt || 0)
+          })
+          setProperties(ordered.slice(0, 3))
+        }
+      } catch (error) {
+        if (active) setPropertiesError(error.message || 'Unable to load properties.')
+      } finally {
+        if (active) setPropertiesLoading(false)
+      }
+    }
+    loadFeaturedProperties()
+    return () => { active = false }
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -414,44 +421,66 @@ function App() {
               </Link>
             </div>
 
-            <div className="property-grid">
-              {properties.map((property) => (
-                <article className="property-card" key={property.name}>
-                  <Link to={property.link}>
-                    <div className="property-image-wrap">
-                      <img src={property.image} alt={property.name} />
-                      <span className="property-tag">{property.tag}</span>
-                    </div>
-                  </Link>
+            {propertiesLoading && (
+              <p className="demo-note" role="status">Loading available properties…</p>
+            )}
 
-                  <div className="property-info">
-                    <span className="property-type">{property.type}</span>
-                    <h3>{property.name}</h3>
+            {!propertiesLoading && propertiesError && (
+              <p className="demo-note" role="status">
+                Featured properties are temporarily unavailable. Please explore the full property collection.
+              </p>
+            )}
 
-                    <p className="property-location">
-                      <MapPin size={15} /> {property.location}
-                    </p>
+            {!propertiesLoading && !propertiesError && properties.length === 0 && (
+              <p className="demo-note">
+                New property opportunities are being added. Contact our team for current availability.
+              </p>
+            )}
 
-                    <div className="property-meta">
-                      <span><BedDouble size={16} /> {property.beds} Beds</span>
-                      <span><Bath size={16} /> {property.baths} Baths</span>
-                    </div>
-
-                    <div className="property-bottom">
-                      <strong>{property.price}</strong>
-                      <Link to={property.link} aria-label={`Explore ${property.name}`}>
-                        <ArrowRight size={18} />
+            {!propertiesLoading && !propertiesError && properties.length > 0 && (
+              <div className="property-grid">
+                {properties.map((property) => {
+                  const image = property.images?.find((item) => item.isPrimary) || property.images?.[0]
+                  const propertyLocation = [property.neighborhood, property.city, property.state].filter(Boolean).join(', ')
+                  const purpose = property.purpose?.replaceAll('_', ' ') || 'Property'
+                  return (
+                    <article className="property-card" key={property.id}>
+                      <Link to={`/properties/${property.slug}`}>
+                        <div className="property-image-wrap">
+                          {image?.imageUrl ? (
+                            <img src={getPropertyImageUrl(image.imageUrl)} alt={image.altText || property.title} />
+                          ) : (
+                            <div className="listing-image-placeholder">
+                              <House size={32} />
+                              <span>Photographs coming soon</span>
+                            </div>
+                          )}
+                          <span className="property-tag">{purpose}</span>
+                        </div>
                       </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
 
-            <p className="demo-note">
-              Property photographs and details shown here are presentation
-              placeholders. Verified listings will replace them before publication.
-            </p>
+                      <div className="property-info">
+                        <span className="property-type">{property.category || 'Property'}</span>
+                        <h3>{property.title}</h3>
+                        <p className="property-location">
+                          <MapPin size={15} /> {propertyLocation || property.address || 'Nigeria'}
+                        </p>
+                        <div className="property-meta">
+                          {property.bedrooms > 0 && <span><BedDouble size={16} /> {property.bedrooms} Beds</span>}
+                          {property.bathrooms > 0 && <span><Bath size={16} /> {property.bathrooms} Baths</span>}
+                        </div>
+                        <div className="property-bottom">
+                          <strong>{formatPropertyPrice(property.price, property.currency)}</strong>
+                          <Link to={`/properties/${property.slug}`} aria-label={`Explore ${property.title}`}>
+                            <ArrowRight size={18} />
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            )}
           </div>
         </section>
 
