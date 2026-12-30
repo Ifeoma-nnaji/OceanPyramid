@@ -8,6 +8,7 @@ import {
   MessageCircle, MessageSquare, Send
 } from 'lucide-react'
 import './App.css'
+import SeoHead from './components/layout/SeoHead'
 import { useAuth } from './context/AuthContext'
 import { getProperties, getPropertyImageUrl } from './services/propertyService'
 
@@ -168,6 +169,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <SeoHead />
       <header className="navbar">
         <div className="container nav-inner">
           <Link to="/" className="brand">
@@ -247,6 +249,9 @@ function App() {
           <img
             className="hero-image"
             src={heroImage}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             alt="A family enjoying a luxury home at Ocean Pyramids"
             style={{
               objectFit: 'cover',
@@ -451,7 +456,7 @@ function App() {
                       <Link to={`/properties/${property.slug}`}>
                         <div className="property-image-wrap">
                           {image?.imageUrl ? (
-                            <img src={getPropertyImageUrl(image.imageUrl)} alt={image.altText || property.title} />
+                            <img src={getPropertyImageUrl(image.imageUrl)} alt={image.altText || `${property.title} property in ${propertyLocation || "Nigeria"}`} loading="eager" decoding="async" />
                           ) : (
                             <div className="listing-image-placeholder">
                               <House size={32} />
