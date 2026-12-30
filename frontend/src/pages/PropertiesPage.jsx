@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { getProperties, getPropertyImageUrl } from '../services/propertyService'
 import './PropertiesPage.css'
+import SeoHead from '../components/layout/SeoHead'
 
 // Genuine editorial/stock photographs from Unsplash. These are page banners only,
 // never photographs of Ocean Pyramid properties or individual property listings.
@@ -139,6 +140,7 @@ function PropertiesPage({ type = 'buy' }) {
 
   return (
     <main className="listing-page">
+      <SeoHead title={`${page.title} in Nigeria | Ocean Pyramid Properties`} description={`${page.intro} Browse available ${page.title.toLowerCase()} across Nigeria with Ocean Pyramid Properties. View prices, locations and property features.`} path={`/${type}`} />
       <header className="listing-header" style={{ '--listing-hero-image': `url("${page.heroImage}")` }}>
         <div className="listing-header-inner">
           <nav className="listing-breadcrumb" aria-label="Breadcrumb">
@@ -182,7 +184,7 @@ function PropertiesPage({ type = 'buy' }) {
             const image = property.images?.find(item => item.isPrimary) || property.images?.[0]
             const place = [property.neighborhood, property.city, property.state].filter(Boolean).join(', ')
             return <Link to={`/properties/${property.slug}`} className="listing-card" key={property.id}>
-              <div className="listing-card-image">{image?.imageUrl ? <img src={getPropertyImageUrl(image.imageUrl)} alt={image.altText || property.title}/> : <div className="listing-image-placeholder"><Home size={32}/><span>Photographs coming soon</span></div>}<span className="listing-property-tag">{property.purpose?.replace('_', ' ') || page.title}</span></div>
+              <div className="listing-card-image">{image?.imageUrl ? <img src={getPropertyImageUrl(image.imageUrl)} alt={image.altText || `${property.title} in ${place || "Nigeria"}`} loading="eager" decoding="async"/> : <div className="listing-image-placeholder"><Home size={32}/><span>Photographs coming soon</span></div>}<span className="listing-property-tag">{property.purpose?.replace('_', ' ') || page.title}</span></div>
               <div className="listing-card-body"><span className="listing-category">{property.category || 'Property'}</span><h3>{property.title}</h3><p className="listing-location"><MapPin size={14}/>{place || 'Nigeria'}</p>
                 <div className="listing-card-meta">{property.bedrooms > 0 && <span><BedDouble size={15}/>{property.bedrooms} beds</span>}{property.bathrooms > 0 && <span><Bath size={15}/>{property.bathrooms} baths</span>}{property.area && <span><Maximize size={14}/>{property.area} {property.areaUnit || ''}</span>}</div>
                 <div className="listing-card-price">{formatPrice(property.price, property.currency)}<span>View property <ArrowLeft size={14}/></span></div>
