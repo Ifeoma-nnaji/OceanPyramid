@@ -598,10 +598,18 @@ function App() {
                 <Phone size={16} /> Contact our team
               </a>
 
-              <p className="contact-note">
-                Add your verified business telephone number and email
-                address before publishing.
-              </p>
+              <a href="mailto:oceanpyramidsapartment@gmail.com" className="text-link">
+                oceanpyramidsapartment@gmail.com
+              </a>
+
+              <a
+                href={whatsappUrl}
+                className="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={16} /> Chat with us on WhatsApp
+              </a>
             </div>
           </div>
         </section>
