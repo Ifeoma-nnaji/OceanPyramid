@@ -333,3 +333,37 @@
     height: 350px;
   }
 }
+
+
+/* OCEAN PYRAMID — premium, consistent property detail presentation */
+.property-detail-page { background:#f8f6f0; color:#123b50; }
+.property-detail-container { max-width:1240px; }
+.detail-back { min-height:40px; align-items:center; font-weight:700; text-decoration:none; }
+.detail-heading { align-items:center; margin-bottom:28px; }
+.detail-heading h1 { max-width:780px; color:#123b50; }
+.detail-heading p { line-height:1.6; }
+.detail-price { border:1px solid #e6ebe7; border-left:4px solid #2f9eaa; border-radius:10px; box-shadow:0 8px 24px rgba(18,59,80,.07); }
+.detail-price strong { color:#123b50; line-height:1.35; }
+.detail-gallery { padding:14px; border:1px solid #e6ebe7; border-radius:14px; box-shadow:0 10px 30px rgba(18,59,80,.07); }
+.detail-main-image { height:clamp(340px,48vw,620px); border-radius:9px; overflow:hidden; background:#e9efec; }
+.detail-main-image img { object-fit:cover; object-position:center; }
+.detail-thumbnails { gap:10px; padding-top:12px; }
+.detail-thumbnails button { flex:0 0 108px; height:78px; overflow:hidden; border:2px solid transparent; border-radius:7px; background:#e9efec; transition:border-color .2s ease,opacity .2s ease; }
+.detail-thumbnails button:hover { opacity:.82; }
+.detail-thumbnails button.selected { border-color:#2f9eaa; }
+.detail-thumbnails img { object-fit:cover; }
+.detail-content-grid { grid-template-columns:minmax(0,1fr) 340px; gap:38px; }
+.detail-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:16px; padding:22px; border:1px solid #e6ebe7; border-radius:12px; box-shadow:0 6px 20px rgba(18,59,80,.045); }
+.detail-features div { min-width:0; padding:12px; border-radius:8px; background:#f8f6f0; }
+.detail-features strong { overflow-wrap:anywhere; color:#123b50; }
+.detail-features span { line-height:1.4; }
+.detail-section { padding:34px 0; }
+.detail-section h2 { color:#123b50; }
+.amenities-grid { gap:12px; }
+.amenities-grid div { min-height:44px; padding:11px 13px; border:1px solid #e5eae6; border-radius:7px; background:#fff; }
+.detail-contact-card { border-radius:12px; box-shadow:0 14px 34px rgba(18,59,80,.16); }
+.detail-enquiry-button { border-radius:7px; text-decoration:none; transition:background .2s ease,transform .2s ease; }
+.detail-enquiry-button:hover { background:#247f89; transform:translateY(-1px); }
+@media(max-width:800px) { .detail-content-grid { grid-template-columns:1fr; gap:25px; } .detail-main-image { height:clamp(270px,58vw,430px); } }
+@media(max-width:480px) { .property-detail-page { padding:25px 14px 55px; } .detail-gallery { padding:8px; } .detail-main-image { height:260px; } .detail-features { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; } .detail-features div { padding:10px 8px; } .detail-thumbnails button { flex-basis:82px; height:62px; } .detail-contact-card { padding:23px; } }
+@media(prefers-reduced-motion:reduce) { .detail-thumbnails button,.detail-enquiry-button { transition:none; } }
