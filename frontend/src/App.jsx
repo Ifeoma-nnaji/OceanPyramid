@@ -175,14 +175,17 @@ function App() {
           </Link>
 
           <button
+            type="button"
             className="mobile-menu"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="primary-navigation"
           >
             {mobileOpen ? <X /> : <Menu />}
           </button>
 
-          <nav className={mobileOpen ? 'nav-links open' : 'nav-links'}>
+          <nav id="primary-navigation" className={mobileOpen ? 'nav-links open' : 'nav-links'}>
             {navigation.map((item) => (
               <div className="nav-dropdown" key={item.label}>
                 <Link to={item.path} onClick={() => setMobileOpen(false)}>{item.label}{item.children ? <ChevronDown size={13} /> : null}</Link>
