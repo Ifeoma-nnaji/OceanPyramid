@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import './StaticPage.css'
+import SeoHead from '../components/layout/SeoHead'
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -10,6 +11,7 @@ function ContactPage() {
 
   return (
     <main className="static-page">
+      <SeoHead title="Contact Ocean Pyramid Properties | Property Enquiries" description="Contact Ocean Pyramid Properties about buying, renting, short lets, land, commercial property and real estate services in Nigeria." path="/contact" />
       <section className="static-hero">
         <div className="static-hero-inner">
           <span className="static-eyebrow">Contact Ocean Pyramid</span>
