@@ -12,6 +12,7 @@ import {
 } from '../services/propertyService'
 
 import './PropertyDetailsPage.css'
+import SeoHead from '../components/layout/SeoHead'
 
 function PropertyDetailsPage() {
   const { slug } = useParams()
@@ -97,6 +98,7 @@ function PropertyDetailsPage() {
 
   return (
     <main className="property-detail-page">
+      <SeoHead title={`${property.title} | ${location} | Ocean Pyramid Properties`} description={`${property.title} in ${location}. ${property.description?.slice(0, 145) || "View property price, photos, features and arrange a viewing with Ocean Pyramid Properties."}`} path={`/properties/${property.slug}`} image={activeImage || undefined} type="article" structuredData={{"@type":"Residence","name":property.title,"description":property.description,"address":{"@type":"PostalAddress","streetAddress":property.address,"addressLocality":property.city,"addressRegion":property.state,"addressCountry":property.country || "NG"},"numberOfBedrooms":property.bedrooms,"numberOfBathroomsTotal":property.bathrooms,"floorSize":property.area ? {"@type":"QuantitativeValue","value":property.area,"unitText":property.areaUnit || "sqm"} : undefined}} />
       <div className="property-detail-container">
 
         <Link to="/buy" className="detail-back">
@@ -124,7 +126,7 @@ function PropertyDetailsPage() {
         <section className="detail-gallery">
           <div className="detail-main-image">
             {activeImage ? (
-              <img src={activeImage} alt={property.title} />
+              <img src={activeImage} alt={`${property.title} property photograph`} loading="eager" fetchPriority="high" decoding="async" />
             ) : (
               <div className="detail-no-image">
                 <Home size={45} />
@@ -147,7 +149,7 @@ function PropertyDetailsPage() {
                   >
                     <img
                       src={imageUrl}
-                      alt={image.altText || property.title}
+                      alt={image.altText || `${property.title} property photograph`}
                     />
                   </button>
                 )
