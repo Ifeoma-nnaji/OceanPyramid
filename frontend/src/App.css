@@ -1725,3 +1725,230 @@ h1 em {
     padding: 18px 24px 24px !important;
   }
 }
+
+
+/* Homepage portfolio category tiles — premium photographic cards */
+.category-section {
+  padding-top: 100px;
+  padding-bottom: 108px;
+  background: #f8f6f0;
+}
+
+.category-section .section-heading {
+  margin-bottom: 38px;
+}
+
+.category-section .section-heading h2 {
+  margin-top: 10px;
+}
+
+.category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.category-card {
+  min-height: 330px;
+  padding: 0 24px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 16px;
+  background-color: #123b50;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 12px 28px rgba(18,59,80,.13);
+  text-decoration: none;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(9,35,48,.04) 0%,
+    rgba(9,35,48,.18) 38%,
+    rgba(9,35,48,.88) 100%
+  );
+  transition: background .3s ease;
+}
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(215,197,165,.9);
+  box-shadow: 0 22px 42px rgba(18,59,80,.2);
+}
+
+.category-card:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(9,35,48,.08) 0%,
+    rgba(9,35,48,.28) 35%,
+    rgba(9,35,48,.93) 100%
+  );
+}
+
+.category-card .category-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 18px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  color: #fff !important;
+  background: rgba(18,59,80,.38);
+  backdrop-filter: blur(8px);
+}
+
+.category-card h3 {
+  margin: 0 0 8px;
+  color: #fff !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(21px, 2vw, 25px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.category-card p {
+  max-width: 230px;
+  margin: 0;
+  color: rgba(255,255,255,.86) !important;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.category-card .category-arrow {
+  position: absolute;
+  top: auto;
+  right: 20px;
+  bottom: 22px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  color: #123b50 !important;
+  background: #f8f6f0;
+  transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+
+.category-card:hover .category-arrow {
+  transform: translateX(3px);
+  color: #fff !important;
+  background: #2f9eaa;
+}
+
+@media (max-width: 1050px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .category-card {
+    min-height: 310px;
+  }
+}
+
+@media (max-width: 600px) {
+  .category-section {
+    padding-top: 68px;
+    padding-bottom: 72px;
+  }
+
+  .category-section .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 26px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .category-card {
+    min-height: 245px;
+    padding: 0 15px 18px;
+    border-radius: 12px;
+  }
+
+  .category-card .category-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 13px;
+  }
+
+  .category-card .category-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .category-card h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+  }
+
+  .category-card p {
+    max-width: 100%;
+    padding-right: 4px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .category-card .category-arrow {
+    right: 12px;
+    bottom: 12px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .category-card .category-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .category-grid {
+    gap: 10px;
+  }
+
+  .category-card {
+    min-height: 225px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .category-card h3 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card .category-arrow {
+    transition: none;
+  }
+}
